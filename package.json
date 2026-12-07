@@ -1,0 +1,33 @@
+{
+  "name": "motorsouq",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:catalog": "tsc -p tsconfig.catalog-tests.json && node --test .catalog-test-build/tests/catalog/api.test.js .catalog-test-build/tests/catalog/cache.test.js .catalog-test-build/tests/catalog/selection.test.js .catalog-test-build/tests/catalog/mapping.test.js .catalog-test-build/tests/catalog/wizard-integration.test.js .catalog-test-build/tests/catalog/display.test.js .catalog-test-build/tests/catalog/province-city.test.js",
+    "test:feed": "tsc -p tsconfig.catalog-tests.json && node --test .catalog-test-build/tests/feed/money.test.js .catalog-test-build/tests/feed/api.test.js .catalog-test-build/tests/feed/adapter.test.js .catalog-test-build/tests/feed/feedQuery.test.js .catalog-test-build/tests/feed/listingFeed.test.js .catalog-test-build/tests/feed/cardTarget.test.js .catalog-test-build/tests/feed/favorites.test.js .catalog-test-build/tests/feed/listingActions.test.js .catalog-test-build/tests/feed/favoritesPanels.test.js .catalog-test-build/tests/feed/detailRoute.test.js .catalog-test-build/tests/feed/apiListingDetail.test.js .catalog-test-build/tests/feed/apiListingDetailRender.test.js .catalog-test-build/tests/feed/legacyCarDetailModel.test.js .catalog-test-build/tests/feed/legacyCarDetailRender.test.js .catalog-test-build/tests/feed/legacyCarRoute.test.js .catalog-test-build/tests/feed/listingCatalog.test.js .catalog-test-build/tests/feed/legacyIdentity.test.js .catalog-test-build/tests/feed/localVerification.test.js .catalog-test-build/tests/feed/localPublication.test.js .catalog-test-build/tests/feed/publicSurfaces.test.js .catalog-test-build/tests/feed/dealerIdentity.test.js",
+    "test:seller": "tsc -p tsconfig.catalog-tests.json && node --test .catalog-test-build/tests/seller/api.test.js .catalog-test-build/tests/seller/listingMapper.test.js .catalog-test-build/tests/seller/wizardPreflight.test.js .catalog-test-build/tests/seller/draftWorkflow.test.js .catalog-test-build/tests/seller/imageUploadStep.test.js .catalog-test-build/tests/seller/sellerListingListModel.test.js .catalog-test-build/tests/seller/panelServerListings.test.js .catalog-test-build/tests/seller/panelMyListingsWorkspace.test.js .catalog-test-build/tests/seller/sellerListingDetailModel.test.js .catalog-test-build/tests/seller/panelServerListingDetail.test.js .catalog-test-build/tests/seller/sellerListingContentEditModel.test.js .catalog-test-build/tests/seller/panelServerListingContentEdit.test.js .catalog-test-build/tests/seller/sellerListingCommercialEditModel.test.js .catalog-test-build/tests/seller/panelServerListingCommercialEdit.test.js .catalog-test-build/tests/seller/sellerListingArchiveModel.test.js .catalog-test-build/tests/seller/panelServerListingArchive.test.js .catalog-test-build/tests/seller/panelServerListingIntegration.test.js .catalog-test-build/tests/seller/sellerListingMediaModel.test.js .catalog-test-build/tests/seller/panelServerListingMedia.test.js .catalog-test-build/tests/seller/sellerListingSubmitModel.test.js .catalog-test-build/tests/seller/panelServerListingResubmit.test.js .catalog-test-build/tests/seller/sellerProfileModel.test.js .catalog-test-build/tests/seller/panelSellerProfile.test.js .catalog-test-build/tests/seller/panelProfilePlacement.test.js",
+    "test:fixtures": "node --test p4vehicleview02-verification/tests/fixtureCleanup.test.cjs",
+    "test:admin": "tsc -p tsconfig.catalog-tests.json && node --test .catalog-test-build/tests/admin/adminModerationApi.test.js .catalog-test-build/tests/admin/adminCatalogApi.test.js .catalog-test-build/tests/admin/moderationModel.test.js .catalog-test-build/tests/admin/moderationQueue.test.js .catalog-test-build/tests/admin/mediaObjectUrls.test.js .catalog-test-build/tests/admin/moderationUi.test.js .catalog-test-build/tests/admin/adminPanel.test.js"
+  },
+  "dependencies": {
+    "lucide-react": "^1.33.0",
+    "next": "16.2.11",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.11",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
