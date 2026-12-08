@@ -1,0 +1,580 @@
+// Freezzle API — Prisma schema
+//
+// Phase 2: identity foundation (User, Session).
+// Phase 3 (P3-02): marketplace schema — taxonomy, listings, media, moderation.
+//
+// Money is stored as an integer in each currency's smallest atomic unit
+// (`priceAtomicUnits`), never as a float, and never converted on the server.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Identity enums (Phase 2 — do not reorder; existing migrations depend on it)
+// ---------------------------------------------------------------------------
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum SessionRevocationReason {
+  LOGOUT
+  ROTATION_REUSE
+  ROTATED
+  SESSION_LIMIT
+  PASSWORD_CHANGE
+  ADMIN_ACTION
+}
+
+// ---------------------------------------------------------------------------
+// Marketplace enums
+// ---------------------------------------------------------------------------
+
+enum ListingStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  SUSPENDED
+  SOLD
+  ARCHIVED
+}
+
+/// Why a listing left the published state. Provenance is what makes renewal
+/// safe: only `AUTO_EXPIRED` rows may be renewed by the seller.
+enum ArchiveReason {
+  SELLER
+  ADMIN
+  AUTO_EXPIRED
+}
+
+enum ListingCondition {
+  NEW
+  USED
+}
+
+enum Currency {
+  IRR
+  TOMAN
+  USD
+  AED
+}
+
+enum Transmission {
+  MANUAL
+  AUTOMATIC
+}
+
+enum FuelType {
+  PETROL
+  DIESEL
+  HYBRID
+  ELECTRIC
+  CNG
+  LPG
+}
+
+enum MediaStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum SellerKind {
+  INDIVIDUAL
+  DEALER
+}
+
+enum ReportReason {
+  SPAM
+  FRAUD
+  PROHIBITED
+  WRONG_CATEGORY
+  DUPLICATE
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum AttributeDataType {
+  STRING
+  NUMBER
+  BOOLEAN
+  ENUM
+}
+
+enum ModerationActionType {
+  APPROVE
+  REJECT
+  SUSPEND
+  RESTORE
+  ARCHIVE
+  UNARCHIVE
+  MARK_SOLD
+  APPROVE_MEDIA
+  REJECT_MEDIA
+}
+
+// ---------------------------------------------------------------------------
+// Identity models (Phase 2 — preserved; only back-relations were added)
+// ---------------------------------------------------------------------------
+
+/// Account holder. Email is stored lowercased; a CHECK constraint added in the
+/// migration enforces `email = lower(email)` at the database level.
+model User {
+  id                String     @id @default(uuid()) @db.Uuid
+  email             String     @unique @db.VarChar(254)
+  /// Argon2id PHC string (`$argon2id$v=19$m=…,t=…,p=…$salt$hash`).
+  passwordHash      String     @db.VarChar(255)
+  name              String?    @db.VarChar(120)
+  role              UserRole   @default(USER)
+  status            UserStatus @default(ACTIVE)
+  passwordChangedAt DateTime   @default(now())
+  lastLoginAt       DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  /// Soft delete marker; a deleted account keeps its email reserved.
+  deletedAt         DateTime?
+
+  sessions          Session[]
+  listings          Listing[]          @relation("UserListings")
+  favorites         Favorite[]         @relation("UserFavorites")
+  sellerProfile     SellerProfile?
+  reportsMade       ListingReport[]    @relation("UserReports")
+  reportsResolved   ListingReport[]    @relation("AdminResolvedReports")
+  moderationActions ModerationAction[] @relation("AdminModerationActions")
+
+  @@index([role])
+  @@index([status])
+}
+
+/// One refresh-token chain. Only the SHA-256 hash of the opaque token is
+/// stored, so a database leak cannot be replayed against the API.
+model Session {
+  id              String                   @id @default(uuid()) @db.Uuid
+  userId          String                   @db.Uuid
+  user            User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 (hex) of the opaque refresh token.
+  tokenHash       String                   @unique @db.Char(64)
+  /// Shared by every session produced by rotating one login.
+  familyId        String                   @db.Uuid
+  /// Rotation lineage: the session this one replaced.
+  parentSessionId String?                  @db.Uuid
+  userAgent       String?                  @db.VarChar(512)
+  /// Truncated client address (never a full IPv6 address).
+  ipAddress       String?                  @db.VarChar(64)
+  createdAt       DateTime                 @default(now())
+  lastUsedAt      DateTime                 @default(now())
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  revokedReason   SessionRevocationReason?
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+// ---------------------------------------------------------------------------
+// Taxonomy
+// ---------------------------------------------------------------------------
+
+model VehicleCategory {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique @db.VarChar(60)
+  name      String   @db.VarChar(80)
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  types                VehicleType[]
+  models               VehicleModel[]
+  bodyTypes            VehicleBodyType[]
+  attributeDefinitions VehicleAttributeDefinition[]
+  listings             Listing[]
+
+  @@index([isActive, sortOrder])
+}
+
+model VehicleType {
+  id         String          @id @default(uuid()) @db.Uuid
+  categoryId String          @db.Uuid
+  /// Frozen once any listing references this type (see TaxonomyService).
+  category   VehicleCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  slug       String          @db.VarChar(60)
+  name       String          @db.VarChar(80)
+  sortOrder  Int             @default(0)
+  isActive   Boolean         @default(true)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  listings Listing[]
+
+  @@unique([categoryId, slug])
+  @@index([categoryId, isActive, sortOrder])
+}
+
+model VehicleMake {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique @db.VarChar(60)
+  name      String   @db.VarChar(80)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  models   VehicleModel[]
+  listings Listing[]
+
+  @@index([isActive, name])
+}
+
+model VehicleModel {
+  id         String           @id @default(uuid()) @db.Uuid
+  makeId     String           @db.Uuid
+  /// Frozen once any listing references this model.
+  make       VehicleMake      @relation(fields: [makeId], references: [id], onDelete: Restrict)
+  categoryId String?          @db.Uuid
+  /// Optional category scoping; frozen once referenced.
+  category   VehicleCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  slug       String           @db.VarChar(80)
+  name       String           @db.VarChar(100)
+  isActive   Boolean          @default(true)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  listings Listing[]
+
+  @@unique([makeId, slug])
+  @@index([makeId, isActive, name])
+  @@index([categoryId])
+}
+
+model VehicleBodyType {
+  id         String           @id @default(uuid()) @db.Uuid
+  slug       String           @unique @db.VarChar(40)
+  name       String           @db.VarChar(60)
+  categoryId String?          @db.Uuid
+  /// Optional category scoping; frozen once referenced.
+  category   VehicleCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  sortOrder  Int              @default(0)
+  isActive   Boolean          @default(true)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  listings Listing[]
+
+  @@index([categoryId, isActive, sortOrder])
+}
+
+model Province {
+  id   String @id @default(uuid()) @db.Uuid
+  slug String @unique @db.VarChar(60)
+  name String @db.VarChar(80)
+
+  cities City[]
+}
+
+model City {
+  id         String   @id @default(uuid()) @db.Uuid
+  provinceId String   @db.Uuid
+  province   Province @relation(fields: [provinceId], references: [id], onDelete: Restrict)
+  slug       String   @db.VarChar(60)
+  name       String   @db.VarChar(80)
+  isActive   Boolean  @default(true)
+
+  listings       Listing[]
+  sellerProfiles SellerProfile[]
+
+  @@unique([provinceId, slug])
+  @@index([provinceId, isActive, name])
+}
+
+model FreeZone {
+  id       String  @id @default(uuid()) @db.Uuid
+  slug     String  @unique @db.VarChar(60)
+  name     String  @db.VarChar(80)
+  isActive Boolean @default(true)
+
+  listings Listing[]
+}
+
+model VehicleAttributeDefinition {
+  id           String            @id @default(uuid()) @db.Uuid
+  /// Frozen once referenced: stored `attributes` JSON keys point at this key.
+  key          String            @unique @db.VarChar(60)
+  label        String            @db.VarChar(100)
+  dataType     AttributeDataType
+  unit         String?           @db.VarChar(20)
+  categoryId   String?           @db.Uuid
+  /// `null` means the attribute applies to every category; frozen once referenced.
+  category     VehicleCategory?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  isFilterable Boolean           @default(false)
+  sortOrder    Int               @default(0)
+  isActive     Boolean           @default(true)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  options VehicleAttributeOption[]
+
+  @@index([categoryId, isActive, sortOrder])
+}
+
+model VehicleAttributeOption {
+  id          String                     @id @default(uuid()) @db.Uuid
+  attributeId String                     @db.Uuid
+  attribute   VehicleAttributeDefinition @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  value       String                     @db.VarChar(60)
+  label       String                     @db.VarChar(100)
+  sortOrder   Int                        @default(0)
+
+  @@unique([attributeId, value])
+  @@index([attributeId, sortOrder])
+}
+
+// ---------------------------------------------------------------------------
+// Listings
+// ---------------------------------------------------------------------------
+
+model Listing {
+  id String @id @default(uuid()) @db.Uuid
+
+  sellerId String @db.Uuid
+  seller   User   @relation("UserListings", fields: [sellerId], references: [id], onDelete: Restrict)
+
+  slug        String @unique @db.VarChar(180)
+  title       String @db.VarChar(140)
+  /// App-maintained Persian-normalized title used by the trigram index.
+  /// Never longer than 200 code points; the app truncates before writing.
+  searchTitle String @db.VarChar(200)
+  description String @db.Text
+
+  status    ListingStatus    @default(DRAFT)
+  condition ListingCondition
+
+  categoryId String           @db.Uuid
+  category   VehicleCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  typeId     String?          @db.Uuid
+  type       VehicleType?     @relation(fields: [typeId], references: [id], onDelete: SetNull)
+  makeId     String           @db.Uuid
+  make       VehicleMake      @relation(fields: [makeId], references: [id], onDelete: Restrict)
+  modelId    String           @db.Uuid
+  model      VehicleModel     @relation(fields: [modelId], references: [id], onDelete: Restrict)
+  bodyTypeId String?          @db.Uuid
+  bodyType   VehicleBodyType? @relation(fields: [bodyTypeId], references: [id], onDelete: SetNull)
+
+  year      Int  @db.SmallInt
+  mileageKm Int?
+
+  transmission Transmission?
+  fuelType     FuelType?
+  color        String?       @db.VarChar(40)
+
+  /// Price in the currency's smallest atomic unit: TOMAN/IRR = whole unit,
+  /// USD = cent, AED = fils. Serialized to JSON as a string. Must be paired
+  /// with `priceCurrency` (both set or both null); enforced by a CHECK.
+  priceAtomicUnits BigInt?
+  /// Explicit on every write; there is deliberately no database default.
+  priceCurrency    Currency?
+  priceNegotiable  Boolean   @default(false)
+
+  /// Geography is an unconfirmed product decision, so it never blocks a
+  /// listing from being created; both references stay optional.
+  cityId     String?   @db.Uuid
+  city       City?     @relation(fields: [cityId], references: [id], onDelete: SetNull)
+  freeZoneId String?   @db.Uuid
+  freeZone   FreeZone? @relation(fields: [freeZoneId], references: [id], onDelete: SetNull)
+
+  attributes Json @default("{}")
+  viewsCount Int  @default(0)
+
+  publishedAt   DateTime?
+  expiresAt     DateTime?
+  soldAt        DateTime?
+  archivedAt    DateTime?
+  archiveReason ArchiveReason?
+
+  /// Current rejection reason, set only while `status = REJECTED` and cleared by
+  /// every transition out of that state. The full history lives in
+  /// `ModerationAction`; a CHECK keeps the pair consistent with the status.
+  rejectionReason   String?   @db.VarChar(1000)
+  rejectionReasonAt DateTime?
+
+  /// Bumped by every review-gated content change. Price, negotiable flag and
+  /// mileage are excluded, so a price edit never forces re-review.
+  contentUpdatedAt  DateTime  @default(now())
+  /// Set when a moderator approved the content as of `contentUpdatedAt`.
+  contentApprovedAt DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  media             ListingMedia[]
+  favorites         Favorite[]
+  reports           ListingReport[]
+  moderationActions ModerationAction[]
+  dailyStats        ListingDailyStat[]
+
+  @@index([status, publishedAt(sort: Desc), id(sort: Desc)])
+  @@index([status, categoryId, publishedAt(sort: Desc), id(sort: Desc)])
+  @@index([status, makeId, modelId, year])
+  @@index([status, cityId, publishedAt(sort: Desc), id(sort: Desc)])
+  @@index([status, priceAtomicUnits, id])
+  @@index([status, mileageKm, id])
+  @@index([status, year(sort: Desc), id(sort: Desc)])
+  @@index([status, viewsCount(sort: Desc), publishedAt(sort: Desc), id(sort: Desc)])
+  @@index([status, expiresAt])
+  @@index([sellerId, status, updatedAt(sort: Desc)])
+  // Admin moderation queue: `WHERE status = ? ORDER BY updatedAt DESC, id DESC`.
+  @@index([status, updatedAt(sort: Desc), id(sort: Desc)])
+  // Trigram index backing `searchTitle ILIKE '%…%'`. Declared in the schema so
+  // `prisma migrate dev` does not treat it as drift and drop it; the migration
+  // database must have `pg_trgm` installed (raw SQL in the P3-02 migration).
+  @@index([searchTitle(ops: raw("gin_trgm_ops"))], type: Gin, map: "Listing_searchTitle_trgm_idx")
+  @@index([categoryId])
+  @@index([typeId])
+  @@index([modelId])
+  @@index([bodyTypeId])
+  @@index([cityId])
+  @@index([freeZoneId])
+  @@index([expiresAt])
+}
+
+model ListingMedia {
+  id        String  @id @default(uuid()) @db.Uuid
+  listingId String  @db.Uuid
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  /// `null` after the object was purged from storage; the row is kept for audit.
+  storageKey String?     @unique @db.VarChar(300)
+  mimeType   String      @db.VarChar(80)
+  byteSize   Int
+  width      Int?
+  height     Int?
+  sortOrder  Int         @default(0)
+  isPrimary  Boolean     @default(false)
+  status     MediaStatus @default(PENDING)
+  /// Set when the upload was confirmed. Separates a completed upload awaiting
+  /// moderation (never auto-deleted) from a presign that was never used.
+  uploadedAt DateTime?
+  /// Set when the stored object was removed; the row stays as audit evidence.
+  purgedAt   DateTime?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  moderationActions ModerationAction[]
+
+  @@index([listingId, sortOrder])
+  @@index([status, uploadedAt])
+  @@index([status, createdAt])
+}
+
+model Favorite {
+  userId    String   @db.Uuid
+  user      User     @relation("UserFavorites", fields: [userId], references: [id], onDelete: Cascade)
+  listingId String   @db.Uuid
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, listingId])
+  @@index([listingId])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model SellerProfile {
+  id          String     @id @default(uuid()) @db.Uuid
+  userId      String     @unique @db.Uuid
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName String     @db.VarChar(120)
+  bio         String?    @db.VarChar(600)
+  kind        SellerKind @default(INDIVIDUAL)
+  phone       String?    @db.VarChar(20)
+  showPhone   Boolean    @default(false)
+  cityId      String?    @db.Uuid
+  city        City?      @relation(fields: [cityId], references: [id], onDelete: SetNull)
+  avatarKey   String?    @db.VarChar(300)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([kind])
+  @@index([cityId])
+}
+
+model ListingReport {
+  id         String  @id @default(uuid()) @db.Uuid
+  listingId  String  @db.Uuid
+  listing    Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  reporterId String  @db.Uuid
+  reporter   User    @relation("UserReports", fields: [reporterId], references: [id], onDelete: Restrict)
+
+  reason  ReportReason
+  details String?      @db.VarChar(1000)
+  status  ReportStatus @default(OPEN)
+
+  resolvedAt        DateTime?
+  resolvedByAdminId String?   @db.Uuid
+  resolvedBy        User?     @relation("AdminResolvedReports", fields: [resolvedByAdminId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  moderationActions ModerationAction[]
+
+  @@index([status, createdAt])
+  @@index([listingId])
+  @@index([reporterId, createdAt(sort: Desc)])
+}
+
+/// Append-only audit of moderator decisions. Never updated or deleted by
+/// application code; the listing FK is `Restrict` to keep the trail intact.
+model ModerationAction {
+  id          String  @id @default(uuid()) @db.Uuid
+  listingId   String  @db.Uuid
+  listing     Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  adminUserId String  @db.Uuid
+  adminUser   User    @relation("AdminModerationActions", fields: [adminUserId], references: [id], onDelete: Restrict)
+
+  action     ModerationActionType
+  fromStatus ListingStatus?
+  toStatus   ListingStatus?
+
+  mediaId String?       @db.Uuid
+  media   ListingMedia? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+
+  reportId String?        @db.Uuid
+  report   ListingReport? @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  reason    String?  @db.VarChar(1000)
+  createdAt DateTime @default(now())
+
+  @@index([listingId, createdAt(sort: Desc)])
+  @@index([adminUserId, createdAt(sort: Desc)])
+  @@index([action, createdAt(sort: Desc)])
+}
+
+model ListingDailyStat {
+  listingId String   @db.Uuid
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  day       DateTime @db.Date
+  views     Int      @default(0)
+
+  @@id([listingId, day])
+  @@index([day])
+}
