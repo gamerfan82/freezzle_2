@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate --schema=backend/prisma/schema.prisma && next build",
+    "build": "prisma generate --schema=backend/api/prisma/schema.prisma && next build",
     "start": "next start",
     "lint": "eslint",
     "test:catalog": "tsc -p tsconfig.catalog-tests.json && node --test .catalog-test-build/tests/catalog/api.test.js .catalog-test-build/tests/catalog/cache.test.js .catalog-test-build/tests/catalog/selection.test.js .catalog-test-build/tests/catalog/mapping.test.js .catalog-test-build/tests/catalog/wizard-integration.test.js .catalog-test-build/tests/catalog/display.test.js .catalog-test-build/tests/catalog/province-city.test.js",
