@@ -1,0 +1,28 @@
+name: freezzle-api
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: freezzle-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-freezzle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-freezzle_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-freezzle}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - freezzle-postgres-data:/var/lib/postgresql/data
+      # Creates the dedicated test database (freezzle_test) on first start.
+      # Init scripts only run while the data volume is empty.
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-freezzle} -d ${POSTGRES_DB:-freezzle}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  freezzle-postgres-data:
+    name: freezzle-postgres-data

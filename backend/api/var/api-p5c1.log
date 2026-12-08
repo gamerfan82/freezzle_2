@@ -1,0 +1,177 @@
+◇ injected env (29) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[p5c1] API database: freezzle_test
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +44ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +9ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPasswordModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTokenModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mThrottlerModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSessionModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMarketplaceModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/v1/auth}:[39m[38;5;3m +163ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/register, POST} route[39m[38;5;3m +12ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/refresh, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/logout, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/sessions, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/sessions/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/logout-all, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/auth/me, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/api/v1/health}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTaxonomyController {/api/v1/taxonomy}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/taxonomy/categories, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/taxonomy/types, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/taxonomy/makes, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/taxonomy/models, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/taxonomy/body-types, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/taxonomy/attributes, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mListingsController {/api/v1/listings}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/listings, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/listings/:slug, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/listings/:slug/media/:mediaId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSellerListingsController {/api/v1/seller/listings}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id/content, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id/commercial, PATCH} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id/media, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id/media/:mediaId/primary, PUT} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id/media/:mediaId, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id/submit, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/listings/:id/archive, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSellerProfileController {/api/v1/seller/profile}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/profile, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/seller/profile, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminModerationController {/api/v1/admin}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/listings, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/listings/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/listings/:id/approve, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/listings/:id/reject, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/media/:mediaId/file, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mLocationsController {/api/v1/locations}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/locations/provinces, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/locations/cities, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/locations/free-zones, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminTaxonomyController {/api/v1/admin/taxonomy}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/categories, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/categories, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/categories/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:11 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/types, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/types, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/types/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/makes, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/makes, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/makes/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/models, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/models, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/models/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/body-types, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/body-types, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/body-types/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/attributes, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/attributes, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/attributes/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/attributes/:id/options, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/taxonomy/attributes/:id/options/:optionId, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminLocationsController {/api/v1/admin/locations}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/provinces, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/provinces, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/provinces/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/cities, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/cities, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/cities/:id, PATCH} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/free-zones, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/free-zones, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/v1/admin/locations/free-zones/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[PrismaService] [39m[32mDatabase connection established[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:12 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +11ms[39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:13 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/categories 200 407ms [37e3f1f1-fdbe-4cf6-9ec8-e9a32d812de4][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/register 201 499ms [85e2f4d4-c785-4c35-953e-7d351195f2e3][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/categories 200 3ms [8f833270-dc1a-421e-ae93-c0960f37b9db][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/makes 200 35ms [02b0de5c-a99e-4cf6-ad18-6ae6dfe187f3][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/models?makeId=166ebf72-0e70-41ae-a76e-96023d34857c 200 66ms [094e6a4c-ebdc-4bd4-9fd0-8e0ae8ed9f10][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:20 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/seller/listings 201 386ms [975964d2-ba65-469c-b8a1-7e4fc038612b][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:20 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/seller/listings 201 20ms [75a69708-7d75-4f00-9fb4-8e7aaa809061][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:20 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/seller/listings/f78c317a-7c2c-4c3e-9afa-eb34b4af9bb9/archive 200 55ms [6123df2a-0d4e-4a8f-b25e-41dadc407a8f][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:48:20 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/seller/listings 201 20ms [3d279641-94c2-4d3a-830d-1e6a900ffd6f][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/refresh 200 39ms [6617da65-c212-4743-991d-da23ab421875][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/auth/me 200 1ms [eae272b3-eb67-4dc9-b517-47579d59229c][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 45ms [a3992cbf-9846-405d-9a53-4d374541be4b][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 59ms [0edb08e5-9b9b-46f9-9934-a390ff0f21fe][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/refresh 200 63ms [eeec2f7f-6c0f-42f1-a749-fcf726146dc2][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/auth/me 200 1ms [eb368057-c148-4598-a5de-d077d7cade0d][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings?limit=20 200 19ms [f1f200f4-47e4-4683-b97b-7ce6bee8fda8][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 274ms [23a79e2c-f3e6-4716-84f7-1e28bb5b2059][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 401ms [5b412ec1-ce32-462c-a990-19f01d5f2f6e][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:36 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings?status=ARCHIVED&limit=20 200 37ms [791d6823-a50c-404b-807b-da73d578cbd7][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:50:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings?limit=20 200 17ms [6d9281d3-4f4c-40b1-95c0-4b4ea388d503][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/refresh 200 22ms [a120f068-df60-4bc7-8459-df529f2b5580][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/auth/me 200 0ms [22a232f8-5f20-40c4-bd8c-b510c0a48556][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 5ms [e070ddf6-3625-4f5c-a7bd-77445bf2d05c][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 10ms [48066f56-7997-4e1a-b921-2700c686f6b5][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings?limit=20 200 52ms [49859678-3c8c-4c6e-bda7-c5b1fb16bc4a][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings/77603b52-f20e-43a6-af33-bd3c46dddca0 200 8ms [e23a3038-d533-4c68-82c2-2e181a89b611][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/makes 200 4ms [0a3a2549-6710-4097-a522-c023f19d8196][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/categories 200 13ms [5a059e78-8882-4bfa-aec2-293eb63d4799][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:51:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/models?makeId=166ebf72-0e70-41ae-a76e-96023d34857c 200 22ms [1b4302c4-82ca-482f-a9fc-c8bbcc39a24a][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/refresh 200 95ms [b85d22dd-8489-4262-82df-d8b51052451c][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/auth/me 200 1ms [485b19e6-c1a8-4e5b-9d40-627a942a8b2f][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 11ms [fe6f40e5-4f8d-4df1-889e-21dc54339fe7][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings?limit=20 200 53ms [247c8637-a535-46e2-980f-78255952fd03][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 10ms [0b40715e-5938-40dc-bad4-0e94150eedc8][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:44 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings/77603b52-f20e-43a6-af33-bd3c46dddca0 200 31ms [4ca3e3eb-52d7-4f6e-8351-abede91d1336][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:45 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/makes 200 8ms [6448f491-14a1-46e7-9cd6-3ecb2304acf3][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:45 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/categories 200 11ms [b5a7c34a-8f99-4409-bbf6-b8ca9537dc27][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:45 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/models?makeId=166ebf72-0e70-41ae-a76e-96023d34857c 200 17ms [87b7ec1f-ce6f-4957-b22d-523588a30a8a][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings/77603b52-f20e-43a6-af33-bd3c46dddca0 200 40ms [d6be7efb-675c-46ad-928b-4e9548da419a][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:58:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/body-types?categoryId=e23bda06-8bf7-4bcd-9db4-4482cfb8aa2f 200 54ms [3ecddd55-fbff-49a2-b76f-763a87333c5a][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:59:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/refresh 200 16ms [07b33bfb-3a77-4fbd-858b-51b0277aaf2d][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:59:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/auth/me 200 0ms [38d5ed52-d150-4eca-a210-a0c009043777][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:59:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 11ms [2f1404f4-9878-4a3d-a866-68772e6f38a0][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:59:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 7ms [5ce7189c-bbc3-472b-8e08-d32843176c28][39m
+[32m[Nest] 1932  - [39m12/06/2026, 6:59:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings?limit=20 200 14ms [33ea3979-bcf3-48cf-b53c-ef5de09aa3a1][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:00:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/refresh 200 12ms [ff71c977-bd77-45cb-9b24-7bce7fff437c][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:00:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/auth/me 200 0ms [89ded1d4-e04b-4157-9cff-4ffe57f528da][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:00:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 6ms [3d897327-76fb-4d18-a213-3da75c726e89][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:00:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 7ms [ee09875d-cfbc-4d29-8fdd-dac0ef2801a4][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:00:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/listings?limit=20 200 9ms [4b54461a-57f4-467e-b038-1fadf6e195ba][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:53:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/refresh 200 1ms [8f207ac8-c546-478c-b7e3-a208f688b25a][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:53:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/makes 200 255ms [a19ca165-be1a-4412-8b49-5f0974cece39][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:53:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/categories 200 338ms [6a76c9be-ecc4-482c-8b49-385155af4bb3][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:53:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/free-zones 200 371ms [5ff2b422-b4a9-4391-bbc3-1b8a661e67d9][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:53:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/cities 200 406ms [f52c0cee-00cb-4de3-8c44-7458255460ae][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:53:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/taxonomy/models?makeId=166ebf72-0e70-41ae-a76e-96023d34857c 200 16ms [fb0f92aa-c5a9-41b6-9b0f-c62290f1e675][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:53:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/listings?sort=newest&limit=25 200 41ms [a1843c68-0115-4808-a6f6-a7b62a28e278][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:55:47 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 78ms [e29ea78a-f846-4279-a61e-aede80680140][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:55:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 50ms [8773d849-d5ff-474b-879f-78bc435487d0][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:56:05 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 55ms [d5d0556f-e86b-46a8-81c9-74775ba02bea][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:56:14 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/register 201 115ms [4964f8fe-681a-4e5f-bcc6-3a258954e85f][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:56:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 9ms [ff323f25-0ba6-48cf-b268-965c2125525f][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:56:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 7ms [3b906150-8575-4d54-874f-8b502c91124c][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:56:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 2ms [6b7705a2-b058-4ee0-82d6-d1477e5defd7][39m
+[32m[Nest] 1932  - [39m12/06/2026, 7:56:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 4ms [0d56f390-1516-4567-8d8e-8e18112d9384][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:11:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 179ms [4de8047a-c204-4210-87f6-f96737a7d0a2][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:13:22 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 109ms [1feffca1-6bb3-4d3c-b069-50b6615a62f3][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:14:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 9ms [e6d20c38-6528-426d-a508-a0a7a202e469][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:14:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 8ms [12cec618-7f68-4ea2-af6f-88eb6b4267ac][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:14:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPUT /api/v1/seller/profile 200 63ms [92515fdd-c07e-488d-876b-8a70aeedd5c6][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:15:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 87ms [847ef66f-d6c3-443e-9fc2-3aef65d878d7][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:15:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 15ms [7ae63c65-ab7b-446a-95a5-f302309dbdcf][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:15:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 11ms [73aac061-e1df-42fe-b523-3857d3e7abd6][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:42:10 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 208ms [72793c27-6945-4d78-88c3-76f069e85f00][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:42:10 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 11ms [7a7d0b2c-d978-4726-9229-22a1e3d925ca][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:42:11 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 224ms [cf08a736-a11d-4723-9cf7-ab5ed7d913d5][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:42:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPUT /api/v1/seller/profile 200 14ms [19053e21-0790-4ece-94aa-34481fbcee60][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:44:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 113ms [99bbd937-814a-4e49-95a5-677b94a16403][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:44:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 3ms [dddb7c62-df7e-4e90-a693-dde853e1174d][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:44:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /api/v1/auth/login 200 95ms [e842f0e0-c86c-48c3-a7c4-17f55c838579][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:44:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/seller/profile 200 3ms [5a2bc052-1c88-4896-961a-028a5eaeaf8e][39m
+[32m[Nest] 1932  - [39m12/06/2026, 8:44:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /api/v1/locations/provinces 200 11ms [b5d1068f-80fe-4dbb-82c5-89149933a983][39m
