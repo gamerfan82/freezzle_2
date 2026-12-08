@@ -1,0 +1,13 @@
+export declare const LISTING_TTL_DAYS = 30;
+export declare const LISTING_TTL_MS: number;
+export declare const LISTING_SLUG_MAX_LENGTH = 180;
+export declare const LISTING_COLOR_MAX_LENGTH = 40;
+export declare const LISTING_REJECTION_REASON_MAX_LENGTH = 1000;
+export declare const MAX_MEDIA_PER_LISTING = 20;
+export declare const MAX_MEDIA_BYTES: number;
+export declare const MEDIA_MIN_SIDE = 64;
+export declare const MEDIA_MAX_SIDE = 10000;
+export declare const MEDIA_MAX_PIXELS = 40000000;
+export declare const ALLOWED_MEDIA_MIME_TYPES: readonly string[];
+export declare const MEDIA_PRESIGN_TTL_SECONDS: number;
+export declare const MEDIA_UNCONFIRMED_SWEEP_HOURS = 24;
