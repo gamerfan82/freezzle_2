@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "iran-khodro",
+    "name": "ایران خودرو",
+    "nameEn": "Iran Khodro",
+    "isActive": true,
+    "models": [
+      {
+        "slug": "samand",
+        "name": "سمند",
+        "nameEn": "Samand",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan produced by Iran Khodro."
+      },
+      {
+        "slug": "dena",
+        "name": "دنا",
+        "nameEn": "Dena",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan produced by Iran Khodro."
+      },
+      {
+        "slug": "rana",
+        "name": "رانا",
+        "nameEn": "Rana",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan produced by Iran Khodro."
+      },
+      {
+        "slug": "tara",
+        "name": "تارا",
+        "nameEn": "Tara",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan produced by Iran Khodro."
+      },
+      {
+        "slug": "reera",
+        "name": "ری‌را",
+        "nameEn": "Reera",
+        "status": "confirmed",
+        "notes": "Iranian-market hatchback produced by Iran Khodro."
+      }
+    ]
+  },
+  {
+    "slug": "saipa",
+    "name": "سایپا",
+    "nameEn": "Saipa",
+    "isActive": true,
+    "models": [
+      {
+        "slug": "pride",
+        "name": "پراید",
+        "nameEn": "Pride",
+        "status": "legacy",
+        "notes": "Legacy used-market model; no current-production claim is made."
+      },
+      {
+        "slug": "tiba",
+        "name": "تیبا",
+        "nameEn": "Tiba",
+        "status": "legacy",
+        "notes": "Legacy used-market model; no current-production claim is made."
+      },
+      {
+        "slug": "saina",
+        "name": "ساینا",
+        "nameEn": "Saina",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan produced by Saipa."
+      },
+      {
+        "slug": "shahin",
+        "name": "شاهین",
+        "nameEn": "Shahin",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan produced by Saipa."
+      },
+      {
+        "slug": "quick",
+        "name": "کوییک",
+        "nameEn": "Quick",
+        "status": "confirmed",
+        "notes": "Iranian-market hatchback produced by Saipa."
+      },
+      {
+        "slug": "sahand",
+        "name": "سهند",
+        "nameEn": "Sahand",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan; a variant of the Saipa Saina platform, not a separate Changan make."
+      },
+      {
+        "slug": "atlas",
+        "name": "اطلس",
+        "nameEn": "Atlas",
+        "status": "confirmed",
+        "notes": "Iranian-market sedan; a variant of the Saipa Quick platform, not a separate Changan make."
+      }
+    ]
+  },
+  {
+    "slug": "peugeot",
+    "name": "پژو",
+    "nameEn": "Peugeot",
+    "isActive": true,
+    "models": [
+      {
+        "slug": "206",
+        "name": "۲۰۶",
+        "nameEn": "206",
+        "status": "confirmed",
+        "notes": "Iranian-market Peugeot 206. The 206 SD body variant is not a separate model."
+      },
+      {
+        "slug": "207i",
+        "name": "۲۰۷ آی",
+        "nameEn": "207i",
+        "status": "confirmed",
+        "notes": "Iranian-market 207i. The slug is 207i; a generic 207 model is not represented."
+      },
+      {
+        "slug": "405",
+        "name": "۴۰۵",
+        "nameEn": "405",
+        "status": "confirmed",
+        "notes": "Peugeot 405, long produced for the Iranian market."
+      },
+      {
+        "slug": "2008",
+        "name": "۲۰۰۸",
+        "nameEn": "2008",
+        "status": "confirmed",
+        "notes": "Peugeot 2008 offered in the Iranian market as an imported model."
+      }
+    ]
+  }
+]

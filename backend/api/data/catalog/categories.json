@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "passenger-car",
+    "name": "خودروی سواری",
+    "nameEn": "Passenger Car",
+    "sortOrder": 10,
+    "isActive": true
+  }
+]

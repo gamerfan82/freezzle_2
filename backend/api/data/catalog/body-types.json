@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "sedan",
+    "name": "سدان",
+    "nameEn": "Sedan",
+    "sortOrder": 10,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Four-door passenger car with a separate, enclosed luggage compartment."
+  },
+  {
+    "slug": "hatchback",
+    "name": "هاچ‌بک",
+    "nameEn": "Hatchback",
+    "sortOrder": 20,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Passenger car whose rear door includes the tailgate."
+  },
+  {
+    "slug": "suv",
+    "name": "شاسی‌بلند",
+    "nameEn": "SUV",
+    "sortOrder": 30,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Body-on-frame construction or explicit low-range/off-road hardware."
+  },
+  {
+    "slug": "crossover",
+    "name": "کراس‌اور",
+    "nameEn": "Crossover",
+    "sortOrder": 40,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Car-based unibody utility vehicle. Prefer crossover when the SUV/crossover evidence is ambiguous."
+  },
+  {
+    "slug": "coupe",
+    "name": "کوپه",
+    "nameEn": "Coupe",
+    "sortOrder": 50,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Two-door passenger car with a fixed roof and a sloping rear roofline."
+  },
+  {
+    "slug": "convertible",
+    "name": "کروک",
+    "nameEn": "Convertible",
+    "sortOrder": 60,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Passenger car with a retractable or removable roof."
+  },
+  {
+    "slug": "wagon",
+    "name": "استیشن",
+    "nameEn": "Wagon",
+    "sortOrder": 70,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Passenger car with an extended roofline and cargo area behind the rear seats."
+  },
+  {
+    "slug": "mpv",
+    "name": "ام‌پی‌وی",
+    "nameEn": "MPV",
+    "sortOrder": 80,
+    "categorySlug": "passenger-car",
+    "isActive": true,
+    "definition": "Purpose-designed one-box family vehicle, not simply a tall hatchback."
+  }
+]

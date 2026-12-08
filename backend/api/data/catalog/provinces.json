@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "markazi",
+    "code": "00",
+    "name": "مرکزی",
+    "nameEn": "Markazi",
+    "sourceName": "مرکزي"
+  },
+  {
+    "slug": "gilan",
+    "code": "01",
+    "name": "گیلان",
+    "nameEn": "Gilan",
+    "sourceName": "گيلان"
+  },
+  {
+    "slug": "mazandaran",
+    "code": "02",
+    "name": "مازندران",
+    "nameEn": "Mazandaran"
+  },
+  {
+    "slug": "east-azerbaijan",
+    "code": "03",
+    "name": "آذربایجان شرقی",
+    "nameEn": "East Azerbaijan",
+    "sourceName": "آذربايجان شرقي"
+  },
+  {
+    "slug": "west-azerbaijan",
+    "code": "04",
+    "name": "آذربایجان غربی",
+    "nameEn": "West Azerbaijan",
+    "sourceName": "آذربايجان غربي"
+  },
+  {
+    "slug": "kermanshah",
+    "code": "05",
+    "name": "کرمانشاه",
+    "nameEn": "Kermanshah"
+  },
+  {
+    "slug": "khuzestan",
+    "code": "06",
+    "name": "خوزستان",
+    "nameEn": "Khuzestan"
+  },
+  {
+    "slug": "fars",
+    "code": "07",
+    "name": "فارس",
+    "nameEn": "Fars"
+  },
+  {
+    "slug": "kerman",
+    "code": "08",
+    "name": "کرمان",
+    "nameEn": "Kerman",
+    "sourceName": "كرمان"
+  },
+  {
+    "slug": "razavi-khorasan",
+    "code": "09",
+    "name": "خراسان رضوی",
+    "nameEn": "Razavi Khorasan"
+  },
+  {
+    "slug": "isfahan",
+    "code": "10",
+    "name": "اصفهان",
+    "nameEn": "Isfahan"
+  },
+  {
+    "slug": "sistan-and-baluchestan",
+    "code": "11",
+    "name": "سیستان و بلوچستان",
+    "nameEn": "Sistan and Baluchestan",
+    "sourceName": "سيستان و بلوچستان"
+  },
+  {
+    "slug": "kurdistan",
+    "code": "12",
+    "name": "کردستان",
+    "nameEn": "Kurdistan",
+    "sourceName": "كردستان"
+  },
+  {
+    "slug": "hamadan",
+    "code": "13",
+    "name": "همدان",
+    "nameEn": "Hamadan"
+  },
+  {
+    "slug": "chaharmahal-and-bakhtiari",
+    "code": "14",
+    "name": "چهارمحال و بختیاری",
+    "nameEn": "Chaharmahal and Bakhtiari",
+    "sourceName": "چهارمحال و بختياري"
+  },
+  {
+    "slug": "lorestan",
+    "code": "15",
+    "name": "لرستان",
+    "nameEn": "Lorestan"
+  },
+  {
+    "slug": "ilam",
+    "code": "16",
+    "name": "ایلام",
+    "nameEn": "Ilam",
+    "sourceName": "ايلام"
+  },
+  {
+    "slug": "kohgiluyeh-and-boyer-ahmad",
+    "code": "17",
+    "name": "کهگیلویه و بویراحمد",
+    "nameEn": "Kohgiluyeh and Boyer-Ahmad",
+    "sourceName": "كهگيلويه و بويراحمد"
+  },
+  {
+    "slug": "bushehr",
+    "code": "18",
+    "name": "بوشهر",
+    "nameEn": "Bushehr"
+  },
+  {
+    "slug": "zanjan",
+    "code": "19",
+    "name": "زنجان",
+    "nameEn": "Zanjan"
+  },
+  {
+    "slug": "semnan",
+    "code": "20",
+    "name": "سمنان",
+    "nameEn": "Semnan"
+  },
+  {
+    "slug": "yazd",
+    "code": "21",
+    "name": "یزد",
+    "nameEn": "Yazd",
+    "sourceName": "يزد"
+  },
+  {
+    "slug": "hormozgan",
+    "code": "22",
+    "name": "هرمزگان",
+    "nameEn": "Hormozgan"
+  },
+  {
+    "slug": "tehran",
+    "code": "23",
+    "name": "تهران",
+    "nameEn": "Tehran"
+  },
+  {
+    "slug": "ardabil",
+    "code": "24",
+    "name": "اردبیل",
+    "nameEn": "Ardabil"
+  },
+  {
+    "slug": "qom",
+    "code": "25",
+    "name": "قم",
+    "nameEn": "Qom"
+  },
+  {
+    "slug": "qazvin",
+    "code": "26",
+    "name": "قزوین",
+    "nameEn": "Qazvin",
+    "sourceName": "قزوين"
+  },
+  {
+    "slug": "golestan",
+    "code": "27",
+    "name": "گلستان",
+    "nameEn": "Golestan"
+  },
+  {
+    "slug": "north-khorasan",
+    "code": "28",
+    "name": "خراسان شمالی",
+    "nameEn": "North Khorasan",
+    "sourceName": "خراسان شمالي"
+  },
+  {
+    "slug": "south-khorasan",
+    "code": "29",
+    "name": "خراسان جنوبی",
+    "nameEn": "South Khorasan",
+    "sourceName": "خراسان جنوبي"
+  },
+  {
+    "slug": "alborz",
+    "code": "30",
+    "name": "البرز",
+    "nameEn": "Alborz"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "datasetVersion": "2026-11-18.p4-04.6",
+  "description": "Initial marketplace catalog: one passenger-car category, three makes, sixteen models, eight body types, 31 provinces and 1,459 cities (official SCI 1404 revised workbook).",
+  "approvedOn": "2026-11-18",
+  "category": {
+    "slug": "passenger-car",
+    "name": "خودروی سواری",
+    "nameEn": "Passenger Car"
+  },
+  "expectedCounts": {
+    "categories": 1,
+    "makes": 3,
+    "models": 16,
+    "bodyTypes": 8,
+    "provinces": 31,
+    "cities": 1459,
+    "cityTransliteration": {
+      "geonames": 1206,
+      "codeFallback": 253,
+      "duplicateNameGroups": 3,
+      "codeSuffixedSlugs": 6
+    },
+    "sourceRecords": {
+      "coderec5Rows": 1672,
+      "excludedUrbanZones": 213,
+      "importedCities": 1459
+    }
+  },
+  "scope": {
+    "makes": {
+      "iran-khodro": ["samand", "dena", "rana", "tara", "reera"],
+      "saipa": ["pride", "tiba", "saina", "shahin", "quick", "sahand", "atlas"],
+      "peugeot": ["206", "207i", "405", "2008"]
+    },
+    "bodyTypes": ["sedan", "hatchback", "suv", "crossover", "coupe", "convertible", "wagon", "mpv"]
+  },
+  "sources": {
+    "sci": {
+      "title": "فهرست تقسیمات کشوری سال 1404 (بازنگری‌شده)",
+      "pageUrl": "https://www.amar.org.ir/statistical-information/statid/58207",
+      "fileUrl": "https://www.amar.org.ir/Portals/0/Statistics/geo1404_noF_adddressFinal_v2-14050311-14050614125349.xlsx",
+      "filename": "geo1404_noF_adddressFinal_v2-14050311-14050614125349.xlsx",
+      "sha256": "e58107e6d478366f98042c3f25b2f27032363976f0ce25dab91fc55ea03ad1df",
+      "sizeBytes": 6056514,
+      "retrievedAt": "2026-11-18",
+      "workbookCoreProperties": {
+        "created": "2026-08-29T12:07:22Z",
+        "modified": "2026-08-29T12:11:03Z"
+      },
+      "records": {
+        "dataRows": 105474,
+        "provinces": 31,
+        "counties": 484,
+        "districts": 1193,
+        "ruralDistricts": 2777,
+        "coderec5Rows": 1672,
+        "villages": 99317
+      }
+    },
+    "transliteration": {
+      "dataset": "GeoNames IR alternate names (IR.zip) with GeoNames admin1 codes",
+      "url": "https://download.geonames.org/export/dump/IR.zip",
+      "retrievedAt": "2026-11-18",
+      "method": "Confident province-and-name match only; every other record falls back to its official city code."
+    }
+  },
+  "cityClassification": {
+    "rule": "Import only the 1,459 actual city records from the 1,672 Coderec=5 rows; drop every urban-zone row.",
+    "excludedUrbanZones": {
+      "total": 213,
+      "spacedNumericSuffixes": 191,
+      "unspacedNumericSuffixes": 20,
+      "namedZones": 2
+    },
+    "namedZoneExamples": ["مشهد ثامن", "یزد_منطقه تاريخي"],
+    "unspacedZoneExamples": [
+      "شیراز6",
+      "سبزوار1",
+      "بروجرد1",
+      "خرم آباد1",
+      "بوشهر1",
+      "شهريار1",
+      "اسلام‌شهر1",
+      "بجنورد1",
+      "بيرجند1"
+    ],
+    "note": "The raw Coderec=5 count is not a city count. All 31 per-province city totals reconcile with the 1,459 record set."
+  },
+  "citySlugPolicy": {
+    "steps": [
+      "Normalize Persian/Arabic characters for matching only; the imported display name is the intended Persian spelling.",
+      "Use a GeoNames English transliteration when province and normalized name match confidently.",
+      "Fall back to city-<official 4-digit code> for no-match or low-confidence records.",
+      "Append the official city code to every member of a duplicate-name collision group inside a province.",
+      "Never use array indexes, random strings or generated identifiers."
+    ],
+    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+    "maxLength": 60,
+    "frozen": true,
+    "approvedExceptions": [
+      {
+        "cityCode": "1120",
+        "provinceSlug": "gilan",
+        "slug": "bandar-anzali",
+        "note": "Owner preference: bandar-anzali, not the GeoNames bandar-e-anzali form."
+      }
+    ],
+    "freezeNote": "Imported slugs are permanent. A later display-name correction must not recompute them."
+  },
+  "bodyTypeSemantics": {
+    "suv": "Body-on-frame construction or explicit low-range/off-road hardware.",
+    "crossover": "Car-based unibody utility vehicle.",
+    "uncertainSuvVsCrossover": "Prefer crossover when the evidence is ambiguous.",
+    "mpv": "Purpose-designed one-box family vehicle, not simply a tall hatchback.",
+    "lowVolume": "Do not force low-volume body types into sedan or hatchback."
+  },
+  "yearSemantics": {
+    "label": "سال مدل (میلادی)",
+    "helper": "سال مدلِ اعلام‌شده توسط سازنده؛ نه سال اولین ثبت و نه لزوماً سال تولید.",
+    "frontendRange": {
+      "min": 1950,
+      "max": 2027
+    },
+    "backendRange": {
+      "min": 1300,
+      "max": 2100,
+      "changed": false
+    },
+    "note": "One Gregorian year field. No calendar selector and no second year field in this phase."
+  },
+  "exclusions": [
+    "No VehicleType rows.",
+    "No technical attribute definitions or options.",
+    "No free zones or special economic zones.",
+    "No makes or models outside the approved scope.",
+    "No listings, users, sellers, media or moderation data."
+  ]
+}
