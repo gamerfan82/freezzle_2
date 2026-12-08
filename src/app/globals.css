@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #14171C;
+  --panel: #1B2027;
+  --steel: #2B313B;
+  --paper: #F3F4F1;
+  --card: #FFFFFF;
+  --line: #E3E2DB;
+  --green: #0E4034;
+  --green-light: #175E4C;
+  --green-pale: #E8F5EC;
+  --green-text: #1E8A4C;
+  --brass: #C08A3E;
+  --brass-light: #D9A857;
+  --brass-pale: #F6ECDA;
+  --red-pale: #FCEBE9;
+  --red-text: #D64F43;
+  --muted: #6B7280;
+  --text: #181B1F;
+  --radius: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-vazirmatn), system-ui, sans-serif;
+}
+
+/* مخفی کردن نوار اسکرول — اسکرول/کشیدن همچنان کار می‌کند (مثل اینستاگرام) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
