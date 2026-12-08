@@ -1,6 +1,6 @@
 
 import 'reflect-metadata';
-import { Algorithm, hash } from '@node-rs/argon2';
+import { hash } from '@node-rs/argon2';
 import { PrismaClient, UserRole, UserStatus } from '@prisma/client';
 import * as readline from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
@@ -28,7 +28,7 @@ async function main() {
     }
 
     const passwordHash = await hash(password, {
-      algorithm: Algorithm.Argon2id,
+      algorithm: 2,
       memoryCost: Number(process.env.ARGON2_MEMORY_KIB ?? 19456),
       timeCost: Number(process.env.ARGON2_TIME_COST ?? 2),
       parallelism: Number(process.env.ARGON2_PARALLELISM ?? 1),
